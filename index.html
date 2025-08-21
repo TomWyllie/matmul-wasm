@@ -1,0 +1,17 @@
+<!-- Serve this with `http-server` or `python3 -m http.server` etc -->
+
+<body>
+    <h1>Open the console</h1>
+    <script type="module">
+        import init, { setup, matmul } from "/pkg/matmul.js";
+        async function run() {
+            await init();
+            await setup();
+            // Passes
+            await matmul(256);
+            // Fails
+            await matmul(512);
+        }
+        run();
+    </script>
+</body>
